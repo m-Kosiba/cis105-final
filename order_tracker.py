@@ -31,6 +31,13 @@ def calculate_order_total(order):
     total = total + total * TAX
     return total
 
+def find_orders(customer):
+    results = []
+    for order in orders:
+        if customer.lower() in order["customer"].lower():
+            results.append(order)
+    return results
+
 # ---------- Daily totals ----------
 grand_total = 0
 for order in orders:
@@ -57,3 +64,11 @@ for item in inventory:
         low_stock_found = True
 if not low_stock_found:
     print("All stock levels look fine.")
+
+
+# ---------- Search ----------
+print()
+print("--- Search ---")
+matches = find_orders("ava")
+for order in matches:
+    print("Found: Order", order["id"], "-", order["customer"])
