@@ -26,7 +26,7 @@ grand_total = 0
 for o in orders:
     subtotal = o["qty"] * o["price"]
     if o["member"]:
-        total = subtotal + subtotal * DISCOUNT
+        total = subtotal - subtotal * DISCOUNT
     else:
         total = subtotal
     total = total + total * TAX
