@@ -34,7 +34,7 @@ for o in orders:
     print("Order", o["id"], "-", o["customer"], "- $" + str(round(total, 2)))
 
 print("Grand total: $" + str(round(grand_total, 2)))
-print("Average order: $" + str(round(grand_total / (len(orders) - 1), 2)))
+print("Average order: $" + str(round(grand_total / (len(orders)), 2)))
 
 # ---------- Receipts ----------
 print()
