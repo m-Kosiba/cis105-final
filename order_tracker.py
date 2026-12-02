@@ -40,7 +40,7 @@ print("Average order: $" + str(round(grand_total / (len(orders)), 2)))
 print()
 print("--- Receipts ---")
 for o in orders:
-    print("Ship to:", o["customer"], ",", o["adress"])
+    print("Ship to:", o["customer"], ",", o["address"])
 
 # ---------- Low stock report ----------
 print()
