@@ -46,7 +46,7 @@ for o in orders:
 print()
 print("--- Low Stock ---")
 found = False
-for i in range(len(inventory) - 1):
+for i in range(len(inventory)):
     if inventory[i]["stock"] < inventory[i]["reorder_at"]:
         print("REORDER:", inventory[i]["item"], "- only", inventory[i]["stock"], "left")
         found = True
