@@ -33,10 +33,10 @@ def calculate_order_total(order):
 
 # ---------- Daily totals ----------
 grand_total = 0
-for o in orders:
-    total = calculate_order_total(o)
+for order in orders:
+    total = calculate_order_total(order)
     grand_total = grand_total + total
-    print("Order", o["id"], "-", o["customer"], "- $" + str(round(total, 2)))
+    print("Order", order["id"], "-", order["customer"], "- $" + str(round(total, 2)))
 
 print("Grand total: $" + str(round(grand_total, 2)))
 print("Average order: $" + str(round(grand_total / (len(orders)), 2)))
@@ -44,16 +44,16 @@ print("Average order: $" + str(round(grand_total / (len(orders)), 2)))
 # ---------- Receipts ----------
 print()
 print("--- Receipts ---")
-for o in orders:
-    print("Ship to:", o["customer"], ",", o["address"])
+for order in orders:
+    print("Ship to:", order["customer"], ",", order["address"])
 
 # ---------- Low stock report ----------
 print()
 print("--- Low Stock ---")
-found = False
-for i in range(len(inventory)):
-    if inventory[i]["stock"] < inventory[i]["reorder_at"]:
-        print("REORDER:", inventory[i]["item"], "- only", inventory[i]["stock"], "left")
-        found = True
-if not found:
+low_stock_found = False
+for item in inventory:
+    if item["stock"] < item["reorder_at"]:
+        print("REORDER:", item["item"], "- only", item["stock"], "left")
+        low_stock_found = True
+if not low_stock_found:
     print("All stock levels look fine.")
